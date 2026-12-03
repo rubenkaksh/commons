@@ -9,3 +9,4 @@ export 'src/engine.dart';
 export 'src/engine_icon.dart';
 export 'src/runner.dart';
 export 'src/chat_panel.dart';
+export 'src/router.dart';
