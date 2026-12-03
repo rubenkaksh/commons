@@ -9,7 +9,18 @@ except Flutter. `contractVersion` is 1.
   removes only that module's keys.
 - `ModuleTheme`: tokens House pushes to a module through `ModuleHost.theme`.
 - `ModuleFailed`: the widget House shows when `attach` throws.
+- `LegacyImporter`: copies a standalone app's data into a module (copy only,
+  snapshot first, verified before the `.legacy-import.json` marker, safe to
+  re-run). House implements `LegacyData` and `FileModuleStorage`. A module:
+
+  ```dart
+  Future<LegacyImportReport?> importLegacy(LegacySource source) async {
+    final storage = host.storage as FileModuleStorage;
+    return LegacyImporter(kv: storage.kv, files: storage.files).run(source);
+  }
+  ```
 - `package:house_module/testing.dart`: `FakeModuleHost`, `FakeModule`,
-  `InMemoryKeyValueStore`, `FakeSecureStore`.
+  `InMemoryRawStore`, `FakeSecureStore`, `InMemoryModuleFiles`,
+  `FakeLegacyData`.
 
 Design: `docs/creators-house/design/house-modules-design.md` (section 2, 4.1, 5.1).

@@ -3,6 +3,7 @@ library;
 
 export 'src/failed.dart';
 export 'src/key_value_store.dart';
+export 'src/legacy.dart';
 export 'src/module.dart';
 export 'src/module_host.dart';
 export 'src/module_theme.dart';

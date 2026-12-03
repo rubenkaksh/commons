@@ -24,7 +24,7 @@ abstract interface class HouseModule {
   /// Deep link in from HOUSE AI or another module.
   Future<void> handleLink(ModuleLink link);
 
-  /// Tools HOUSE AI may call. Names are prefixed `<id>.` by House.
+  /// Tools HOUSE AI may call. Names are prefixed `<id>__` by House.
   List<ModuleTool> get tools;
 
   /// Optional: copy a standalone app's data into this module.

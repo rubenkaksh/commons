@@ -1,6 +1,9 @@
 /// Fakes for House and manager tests.
 library;
 
+import 'dart:convert';
+import 'dart:typed_data';
+
 import 'package:flutter/widgets.dart';
 
 import 'house_module.dart';
@@ -39,7 +42,49 @@ class FakeSecureStore implements SecureStore {
   Future<void> write(String key, String value) async => data[key] = value;
 }
 
-class FakeModuleStorage implements ModuleStorage {
+/// In-memory [ModuleFiles].
+class InMemoryModuleFiles implements ModuleFiles {
+  final Map<String, Uint8List> data = {};
+
+  @override
+  Future<void> delete(String path) async => data.remove(path);
+
+  @override
+  Future<List<String>> list() async => data.keys.toList();
+
+  @override
+  Future<Uint8List?> read(String path) async => data[path];
+
+  @override
+  Future<void> write(String path, List<int> bytes) async =>
+      data[path] = Uint8List.fromList(bytes);
+}
+
+/// In-memory [LegacyData]. [files] hold text; wrap in [PickerLegacySource] to
+/// fake the store flavor.
+class FakeLegacyData implements LegacyData {
+  FakeLegacyData({
+    Map<String, String> files = const {},
+    this.values = const {},
+    this.description = '/fake/legacy',
+  }) : files = Map.of(files);
+
+  final Map<String, String> files;
+  final Map<String, Object> values;
+  @override
+  final String description;
+
+  @override
+  Future<List<String>> listFiles() async => files.keys.toList();
+
+  @override
+  Future<Uint8List> readFile(String path) async => utf8.encode(files[path]!);
+
+  @override
+  Future<Map<String, Object>> readValues() async => Map.of(values);
+}
+
+class FakeModuleStorage implements FileModuleStorage {
   FakeModuleStorage(RawKeyValueStore raw, String moduleId)
     : kv = PrefixedKeyValueStore(raw, moduleId),
       dataDir = '/fake/modules/$moduleId',
@@ -53,6 +98,8 @@ class FakeModuleStorage implements ModuleStorage {
   final String cacheDir;
   @override
   final SecureStore secure = FakeSecureStore();
+  @override
+  final InMemoryModuleFiles files = InMemoryModuleFiles();
 }
 
 class FakeHouseAiHooks implements HouseAiHooks {

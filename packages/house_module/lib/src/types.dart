@@ -31,7 +31,7 @@ class ToolResult {
   final bool isError;
 }
 
-/// A tool HOUSE AI may call. House prefixes [name] with `<moduleId>.`.
+/// A tool HOUSE AI may call. House prefixes [name] with `<moduleId>__`.
 class ModuleTool {
   const ModuleTool({
     required this.name,
@@ -53,18 +53,19 @@ class ModuleTool {
   final Future<ToolResult> Function(Map<String, Object?> args) run;
 }
 
-/// Where legacy data is read from (framework lands in T520-7).
+/// Where legacy data is read from. `LegacyImporter` needs a `LegacyData`.
 abstract interface class LegacySource {
   /// Human-readable origin, e.g. a directory path or `picker`.
   String get description;
 }
 
-/// Outcome of [HouseModule.importLegacy] (framework lands in T520-7).
+/// Outcome of [HouseModule.importLegacy].
 class LegacyImportReport {
   const LegacyImportReport({
     required this.source,
     required this.counts,
     this.error,
+    this.alreadyImported = false,
   });
 
   final String source;
@@ -72,6 +73,9 @@ class LegacyImportReport {
 
   /// Non-null when the import failed; the room shows "Import failed: `error`".
   final String? error;
+
+  /// True when nothing was copied because an earlier import left its marker.
+  final bool alreadyImported;
 
   bool get ok => error == null;
 }
