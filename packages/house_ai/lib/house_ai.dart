@@ -7,3 +7,4 @@ export 'src/chat_store.dart';
 export 'src/cli_env.dart';
 export 'src/engine.dart';
 export 'src/engine_icon.dart';
+export 'src/runner.dart';

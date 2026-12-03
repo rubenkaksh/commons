@@ -2,3 +2,4 @@
 library;
 
 export 'src/chat_store_io.dart';
+export 'src/process_runner.dart';
