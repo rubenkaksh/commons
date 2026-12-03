@@ -8,6 +8,8 @@ except Flutter. `contractVersion` is 1.
 - `PrefixedKeyValueStore`: stores keys as `house.<moduleId>.<key>`; `clear()`
   removes only that module's keys.
 - `ModuleTheme`: tokens House pushes to a module through `ModuleHost.theme`.
+- `package:house_module/theme.dart`: `moduleTheme.toThemeData()`, the House
+  tokens as a Material `ThemeData`.
 - `ModuleFailed`: the widget House shows when `attach` throws.
 - `LegacyImporter`: copies a standalone app's data into a module (copy only,
   snapshot first, verified before the `.legacy-import.json` marker, safe to
