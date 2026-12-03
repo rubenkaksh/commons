@@ -6,7 +6,17 @@ class ChatConfig {
     required this.agentsDir,
     required this.flagScript,
     this.claudeAllowedTools = defaultClaudeAllowedTools,
+    this.apiModels = defaultApiModels,
   });
+
+  /// Config for `ApiBackend`, which runs no CLI and needs no paths.
+  const ChatConfig.api({
+    required this.roleText,
+    this.apiModels = defaultApiModels,
+  }) : workingDirectory = '',
+       agentsDir = '',
+       flagScript = '',
+       claudeAllowedTools = const [];
 
   /// Directory the CLI processes run in.
   final String workingDirectory;
@@ -26,4 +36,13 @@ class ChatConfig {
   final List<String> claudeAllowedTools;
 
   static const defaultClaudeAllowedTools = ['Read', 'Grep', 'Glob'];
+
+  /// Claude API model id per engine tier (`ApiBackend`). Tiers not listed are
+  /// not offered.
+  final Map<String, String> apiModels;
+
+  static const defaultApiModels = {
+    'haiku': 'claude-haiku-5-5',
+    'sonnet': 'claude-sonnet-5-5',
+  };
 }
