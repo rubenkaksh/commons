@@ -1,6 +1,6 @@
 name: commons
 description: "Shared atomic widgets and design-system pieces for forkable-derived apps."
-version: 0.8.0
+version: 0.10.0
 homepage:
 
 environment:
@@ -8,11 +8,15 @@ environment:
   flutter: ">=1.17.0"
 
 dependencies:
+  cached_network_image: ^4.0.2
   dio: ^5.9.2
+  fl_chart: 1.2.0
   flutter:
     sdk: flutter
+  flutter_svg: ^2.3.0
   google_sign_in: ^7.2.0
   skeletonizer: ^2.1.3
+  posthog_flutter: ^6.0.0
 
 dev_dependencies:
   flutter_test:
