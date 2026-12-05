@@ -11,6 +11,8 @@ dependencies:
   cached_network_image: ^4.0.2
   dio: ^5.9.2
   fl_chart: 1.2.0
+  flex_color_scheme: ^9.0.0
+  material_ui: ^1.8.0
   flutter:
     sdk: flutter
   flutter_svg: ^2.3.0
@@ -23,6 +25,12 @@ dev_dependencies:
     sdk: flutter
   flutter_lints: ^5.0.0
   google_sign_in_platform_interface: ^3.1.0
+  # Workspace packages, so the root `flutter test test packages/*/test` run
+  # (shared pre-commit gate) can resolve them. Dev-only: consumers are unaffected.
+  house_ai:
+    path: packages/house_ai
+  house_module:
+    path: packages/house_module
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
