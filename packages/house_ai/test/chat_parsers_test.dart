@@ -12,11 +12,15 @@ const _config = ChatConfig(
   claudeAllowedTools: ['Read', 'Grep', 'Glob', 'Bash(queue:*)'],
 );
 
+// Tests run from this package or, in the pre-commit gate, from the repo root.
+File _fixtureFile(String name) {
+  const dir = 'test/fixtures/chat';
+  final prefix = Directory(dir).existsSync() ? '' : 'packages/house_ai/';
+  return File('$prefix$dir/$name');
+}
+
 List<ChatEvent> _run(String fixture, List<ChatEvent> Function(String) parse) =>
-    File('test/fixtures/chat/$fixture')
-        .readAsLinesSync()
-        .expand(parse)
-        .toList();
+    _fixtureFile(fixture).readAsLinesSync().expand(parse).toList();
 
 ChatConfig _cfg(String dir) => ChatConfig(
   workingDirectory: dir,
@@ -44,10 +48,9 @@ void main() {
       expect(tools.every((t) => t.tool == 'bash'), isTrue);
       expect(tools.last.summary, startsWith('ran rtk read'));
       expect(ev.whereType<TextEvent>().single.text, contains('# Product'));
-      expect(
-        ev.whereType<SessionEvent>().map((e) => e.id).toSet(),
-        {'ses_dcea8a9f2ffepLysZ92Cxz8S7C'},
-      );
+      expect(ev.whereType<SessionEvent>().map((e) => e.id).toSet(), {
+        'ses_dcea8a9f2ffepLysZ92Cxz8S7C',
+      });
     });
 
     test('error event carries the message', () {
@@ -111,11 +114,17 @@ void main() {
       expect(a, containsAllInOrder(['--model', 'haiku']));
       expect(a, contains('Bash(queue:*)'));
       expect(a, isNot(contains('Edit')));
-      expect(claudeArgs(_config, 'haiku', 'x', null), isNot(contains('--resume')));
+      expect(
+        claudeArgs(_config, 'haiku', 'x', null),
+        isNot(contains('--resume')),
+      );
     });
 
     test('opencode sends the role text only on a new session', () {
-      expect(opencodeArgs(_config, 'hunter', 'hi', null).last, startsWith(_config.roleText));
+      expect(
+        opencodeArgs(_config, 'hunter', 'hi', null).last,
+        startsWith(_config.roleText),
+      );
       final r = opencodeArgs(_config, 'hunter', 'hi', 's1');
       expect(r.last, 'hi');
       expect(r, containsAllInOrder(['--session', 's1']));
@@ -125,7 +134,10 @@ void main() {
       final a = claudeArgs(_config, 'haiku', 'x', null);
       final i = a.indexOf('--allowedTools');
       expect(a.sublist(i + 1), _config.claudeAllowedTools);
-      expect(a, containsAllInOrder(['--append-system-prompt', _config.roleText]));
+      expect(
+        a,
+        containsAllInOrder(['--append-system-prompt', _config.roleText]),
+      );
     });
 
     test('a long path to a bin command is shortened in the tool line', () {
@@ -139,7 +151,7 @@ void main() {
 
   test('runner: a failed run gives one error with its exit code', () async {
     final dir = Directory.systemTemp.createTempSync('fakecli');
-    final fixture = File('test/fixtures/chat/claude_auth_error.jsonl').absolute.path;
+    final fixture = _fixtureFile('claude_auth_error.jsonl').absolute.path;
     final exe = File('${dir.path}/claude')
       ..writeAsStringSync('#!/bin/sh\ncat "$fixture"\necho boom >&2\nexit 1\n');
     await Process.run('chmod', ['+x', exe.path]);

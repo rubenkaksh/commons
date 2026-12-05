@@ -1,10 +1,15 @@
 import 'package:flutter/material.dart';
 abstract final class AppTypography {
   static TextTheme textTheme(ColorScheme colorScheme) {
-    final TextTheme base = Typography.material2021(
+    final Typography typography = Typography.material2021(
       platform: TargetPlatform.android,
       colorScheme: colorScheme,
-    ).black;
+    );
+    // material2021 colours `.black` with surface on dark schemes, so a dark
+    // scheme needs `.white` (onSurface) or all text goes dark-on-dark.
+    final TextTheme base = colorScheme.brightness == Brightness.dark
+        ? typography.white
+        : typography.black;
 
     return base.copyWith(
       displayLarge: base.displayLarge?.copyWith(
