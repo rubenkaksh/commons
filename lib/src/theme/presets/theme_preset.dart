@@ -67,24 +67,42 @@ class ThemePreset {
   ThemeData get darkTheme => themeFor(Brightness.dark);
 
   /// Source for a forkable-style `AppPalette` that reproduces this preset's
-  /// brand seeds; paste it over `lib/ui/core/theme/app_palette.dart`.
-  String toPaletteSource() {
+  /// brand seeds; paste it over `lib/core/theme/app_palette.dart`.
+  ///
+  /// Neutral chroma and the success / warning / info seeds are not part of a
+  /// preset: they default to the forkable template values, so a project that
+  /// changed them passes its own.
+  String toPaletteSource({
+    double neutralChroma = 6,
+    double neutralVariantChroma = 8,
+    Color successSeed = const Color(0xFF1E8E3E),
+    Color warningSeed = const Color(0xFFE8A838),
+    Color infoSeed = const Color(0xFF0B6BCB),
+  }) {
     String hex(Color c) =>
         'Color(0x${c.toARGB32().toRadixString(16).toUpperCase().padLeft(8, '0')})';
     return '''
 import 'package:flutter/material.dart';
 
-/// Brand and semantic colors — preset "$name" ($source).
+/// Brand and semantic seed colors: preset "$name" ($source).
 abstract final class AppPalette {
   static const Color seed = ${hex(light.primary)};
   static const Color secondarySeed = ${hex(light.secondary)};
   static const Color tertiarySeed = ${hex(light.tertiary)};
+  static const Color errorSeed = ${hex(light.error)};
 
-  static const Color error = ${hex(light.error)};
-  static const Color errorDark = ${hex(dark.error)};
+  /// Chroma of the neutral / neutral-variant palettes (primary hue).
+  static const double neutralChroma = $neutralChroma;
+  static const double neutralVariantChroma = $neutralVariantChroma;
 
-  static const Color surfaceTintLight = ${hex(light.primary)};
-  static const Color surfaceTintDark = ${hex(dark.primary)};
+  /// Primary role overrides.
+  static const Color primaryLight = ${hex(light.primary)};
+  static const Color primaryDark = ${hex(dark.primary)};
+
+  /// Semantic seeds, exposed through `SemanticColors`.
+  static const Color successSeed = ${hex(successSeed)};
+  static const Color warningSeed = ${hex(warningSeed)};
+  static const Color infoSeed = ${hex(infoSeed)};
 }
 ''';
   }
