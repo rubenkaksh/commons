@@ -1,6 +1,6 @@
 name: house_module
 description: Module contract between House and the manager apps (HouseModule, ModuleHost, namespaced storage, ModuleTheme).
-version: 0.1.0
+version: 0.15.0
 publish_to: none
 
 environment:

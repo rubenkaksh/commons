@@ -21,6 +21,9 @@ except Flutter. `contractVersion` is 1.
     return LegacyImporter(kv: storage.kv, files: storage.files).run(source);
   }
   ```
+- `MediaRow` / `MediaTile` / `MediaRowHeader` / `MediaTileStrip`: a titled
+  sideways row of posters (image or icon, title, subtitle, optional badge,
+  top-end and footer slots, tap callback) with an empty state. No app types.
 - `package:house_module/testing.dart`: `FakeModuleHost`, `FakeModule`,
   `InMemoryRawStore`, `FakeSecureStore`, `InMemoryModuleFiles`,
   `FakeLegacyData`.
