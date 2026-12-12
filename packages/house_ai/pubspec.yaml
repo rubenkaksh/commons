@@ -1,6 +1,6 @@
 name: house_ai
 description: "Shared HOUSE AI chat engine, router and panel for the Creator's House apps."
-version: 0.1.0
+version: 0.15.0
 publish_to: none
 
 environment:
